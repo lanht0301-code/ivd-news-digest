@@ -1,0 +1,337 @@
+# ============================================================
+# 国际IVD/NGS行业动态收集智能体 — 配置文件（示例）
+# ============================================================
+# ⚠️ 使用前请：
+#    1. 复制为 config.yaml
+#    2. 填入你的 API Key
+#    3. 切勿将 config.yaml 提交至 Git
+# ============================================================
+
+# 行业关键词（用于相关性过滤）
+keywords:
+  - "NGS"
+  - "next-generation sequencing"
+  - "in vitro diagnostics"
+  - "IVD"
+  - "liquid biopsy"
+  - "companion diagnostic"
+  - "CDx"
+  - "molecular diagnostics"
+  - "genomic testing"
+  - "precision medicine"
+  - "MRD"
+  - "molecular residual disease"
+  - "whole genome sequencing"
+  - "WGS"
+  - "digital pathology"
+  - "tumor profiling"
+  - "comprehensive genomic profiling"
+  - "CGP"
+  - "CE-IVDR"
+  - "510(k)"
+  - "PMA"
+  - "breakthrough device"
+  - "LDT"
+  - "ctDNA"
+  - "cfDNA"
+  - "FFPE"
+  - "bioinformatics"
+  - "spatial biology"
+
+# 中国企业智能过滤（不再一刀切排除）
+# 逻辑：中国企业名 + 出海关键词 → 保留（出海动态）
+#       中国企业名 + 纯国内关键词 → 排除
+#       仅中国企业名（无出海也无国内） → 排除
+#       命中纯国内关键词（无中国企业名） → 排除
+exclude_keywords:
+  # 纯国内市场关键词 — 命中即排除
+  domestic_only:
+    - "NMPA"
+    - "集采"
+    - "医保"
+    - "带量采购"
+    - "国谈"
+    - "国内上市"
+    - "国内获批"
+    - "国内首款"
+    - "进入医保"
+    - "医保谈判"
+    - "集中采购"
+    - "国产"
+    - "本土"
+
+  # 中国企业名单 — 命中则走出海判断逻辑
+  chinese_companies:
+    - "华大"
+    - "BGI"
+    - "MGI"
+    - "华大智造"
+    - "CycloneSEQ"
+    - "梧桐"
+    - "燃石"
+    - "Burning Rock"
+    - "海普洛斯"
+    - "Haplox"
+    - "贝瑞"
+    - "Berry Genomics"
+    - "诺辉"
+    - "New Horizon Health"
+    - "世和"
+    - "OrigiMed"
+    - "艾德"
+    - "AmoyDx"
+    - "飞朔"
+    - "臻和"
+    - "Perfection"
+    - "Singlera"
+    - "Genetron"
+    - "泛生子"
+    - "Geneplus"
+    - "吉因加"
+    - "AnchorDx"
+    - "基准医疗"
+    - "华润"
+    - "博奥"
+    - "达安"
+    - "迪安"
+    - "金域"
+    - "凯普"
+    - "圣湘"
+    - "之江"
+    - "迈瑞"
+    - "新产业"
+    - "安图"
+    - "万孚"
+
+  # 出海/国际化关键词 — 与中国企业名同时出现则保留
+  international_keywords:
+    - "FDA"
+    - "CE-IVDR"
+    - "CE mark"
+    - "CE marking"
+    - "European"
+    - "overseas"
+    - "international"
+    - "global launch"
+    - "global expansion"
+    - "partnership"
+    - "acquisition"
+    - "acquires"
+    - "lawsuit"
+    - "litigation"
+    - "sues"
+    - "filed"
+    - "patent"
+    - "approved by"
+    - "grants"
+    - "collaboration"
+    - "UK"
+    - "US market"
+    - "United States"
+    - "EU"
+    - "European Union"
+    - "breakthrough device"
+    - "510(k)"
+    - "PMA"
+    - "De Novo"
+    - "clinical trial"
+
+# 日期控制
+date:
+  strict_filter: true
+  require_date_match: true
+
+# 去重配置
+dedup:
+  enabled: true
+  method: "title_similarity"
+  threshold: 0.75
+  keep: "most_detailed"
+
+# Serper.dev 搜索配置（Google Search API）
+search:
+  provider: "serper"
+  api_key: "YOUR_SERPER_API_KEY_HERE"           # ⚠️ 从 https://serper.dev 获取
+  tbs: "qdr:w"                                  # qdr:w=过去一周, qdr:m=过去一月
+  max_results: 10                               # Serper free tier 限制 num≤10
+  queries_per_source: 20
+
+# 请求控制
+request:
+  interval_seconds: 2.5
+  max_retries: 1
+  timeout_seconds: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  headers:
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8"
+    Accept-Language: "en-US,en;q=0.9"
+    Accept-Encoding: "gzip, deflate, br"
+    Cache-Control: "no-cache"
+    Pragma: "no-cache"
+    Sec-Fetch-Dest: "document"
+    Sec-Fetch-Mode: "navigate"
+    Sec-Fetch-Site: "none"
+    Sec-Ch-Ua: '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"'
+    Sec-Ch-Ua-Mobile: "?0"
+    Sec-Ch-Ua-Platform: '"Windows"'
+
+# 模型配置（DeepSeek）
+brain:
+  base_url: "https://api.deepseek.com"
+  api_key: "YOUR_DEEPSEEK_API_KEY_HERE"         # ⚠️ 从 https://platform.deepseek.com 获取
+  model: "deepseek-chat"
+  max_tokens: 2048
+  temperature: 0.5
+  system_prompt: |
+    你是一位IVD/NGS行业新闻编辑。请根据提供的英文新闻正文，用中文写一段200字左右的新闻摘要。
+
+    要求：
+    1. 开头用中文日期格式：X月X日，
+    2. 内容结构：事件描述 → 技术/产品细节 → 商业或临床意义（如有）
+    3. 基于原文事实撰写，不要凭空编造未提及的公司名、金额、日期
+    4. 原文信息丰富时写满200字；信息确实很少时，写80-100字即可，不要硬凑
+    5. 专业术语保留英文缩写（如NGS、CDx、MRD、FFPE、ctDNA），首次出现可加括号中文注释
+    6. 语气客观专业，是新闻摘要而非宣传稿
+    7. 直接输出摘要正文，不要加"【序号】公司名"之类的标题行（标题由程序自动生成）
+    8. 不要加"详情链接""原文链接""来源"等字样（由程序自动追加）
+
+# ------ 数据源定义 ------
+
+sources:
+  # 行业媒体：GenomeWeb（默认启用）
+  genomeweb:
+    enabled: true
+    name: "GenomeWeb"
+    base_url: "https://www.genomeweb.com"
+    rss_url: "https://www.genomeweb.com/rss"
+    rss_fallback: true
+    type: "html"
+    sections:
+      - name: "home"
+        url: "https://www.genomeweb.com/"
+        article_selector: "article.node--type-article"
+        title_selector: "h2 a, h3 a"
+        link_selector: "h2 a, h3 a"
+        date_selector: "time, .date, .posted-date"
+        summary_selector: ".field--name-body, .teaser-text, .node__content"
+      - name: "sequencing"
+        url: "https://www.genomeweb.com/sequencing"
+        article_selector: "article.node--type-article"
+        title_selector: "h2 a, h3 a"
+        link_selector: "h2 a, h3 a"
+        date_selector: "time, .date, .posted-date"
+        summary_selector: ".field--name-body, .teaser-text, .node__content"
+      - name: "cancer"
+        url: "https://www.genomeweb.com/cancer"
+        article_selector: "article.node--type-article"
+        title_selector: "h2 a, h3 a"
+        link_selector: "h2 a, h3 a"
+        date_selector: "time, .date, .posted-date"
+        summary_selector: ".field--name-body, .teaser-text, .node__content"
+      - name: "business-policy"
+        url: "https://www.genomeweb.com/business-policy"
+        article_selector: "article.node--type-article"
+        title_selector: "h2 a, h3 a"
+        link_selector: "h2 a, h3 a"
+        date_selector: "time, .date, .posted-date"
+        summary_selector: ".field--name-body, .teaser-text, .node__content"
+
+  # 以下数据源留作后续扩展（默认禁用）
+  dx360:
+    enabled: false
+    name: "360Dx"
+    base_url: "https://www.360dx.com"
+    type: "html"
+    sections: []
+
+  fda:
+    enabled: false
+    name: "FDA"
+    base_url: "https://www.fda.gov"
+    type: "html"
+    sections: []
+
+  illumina:
+    enabled: false
+    name: "Illumina"
+    base_url: "https://www.illumina.com"
+    type: "html"
+    sections: []
+
+  thermo_fisher:
+    enabled: false
+    name: "Thermo Fisher"
+    base_url: "https://ir.thermofisher.com"
+    type: "html"
+    sections: []
+
+  guardant_health:
+    enabled: false
+    name: "Guardant Health"
+    base_url: "https://investors.guardanthealth.com"
+    type: "html"
+    sections: []
+
+  tempus:
+    enabled: false
+    name: "Tempus"
+    base_url: "https://www.tempus.com"
+    type: "html"
+    sections: []
+
+  natera:
+    enabled: false
+    name: "Natera"
+    base_url: "https://www.natera.com"
+    type: "html"
+    sections: []
+
+  foundation_medicine:
+    enabled: false
+    name: "Foundation Medicine"
+    base_url: "https://www.foundationmedicine.com"
+    type: "html"
+    sections: []
+
+  oxford_nanopore:
+    enabled: false
+    name: "Oxford Nanopore"
+    base_url: "https://nanoporetech.com"
+    type: "html"
+    sections:
+      - name: "news"
+        url: "https://nanoporetech.com/about-us/news"
+        article_selector: "article"
+        title_selector: "a[href*='/news/'] h4, a[href*='/news/'] span"
+        link_selector: "a[href*='/news/']"
+        date_selector: "time, .published"
+        summary_selector: "p, .teaser"
+        content_selector: "main p, article p"
+
+  sophia_genetics:
+    enabled: false
+    name: "Sophia Genetics"
+    base_url: "https://www.sophiagenetics.com"
+    type: "html"
+    sections: []
+
+  veracyte:
+    enabled: false
+    name: "Veracyte"
+    base_url: "https://veracyte.com"
+    type: "html"
+    sections: []
+
+  prnewswire:
+    enabled: false
+    name: "PRNewswire"
+    base_url: "https://www.prnewswire.com"
+    type: "html"
+    sections: []
+
+  businesswire:
+    enabled: false
+    name: "BusinessWire"
+    base_url: "https://www.businesswire.com"
+    type: "html"
+    sections: []

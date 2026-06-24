@@ -1,0 +1,37 @@
+# ============================================================
+# Git 忽略规则 — 国际IVD/NGS行业动态收集智能体
+# ============================================================
+
+# ---- 敏感配置（含 API Key） ----
+config.yaml
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.venv
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- 输出文件（自动生成） ----
+output/*.md
+output/*.docx
+
+# ---- 日志 ----
+*.log
